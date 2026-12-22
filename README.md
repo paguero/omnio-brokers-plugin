@@ -2,7 +2,7 @@
 
 <img src="assets/logo.png" alt="Omnio Brokers" width="96" />
 
-Connects your assistant (Cursor, Grok Bot) to **Omnio Brokers**, the portfolio platform for Chilean insurance brokerages. It reads the portfolio of the user who authorizes the session and can create leads.
+Connects your assistant (Cursor, Grok Bot) to **Omnio Brokers**, the portfolio platform for Chilean insurance brokerages. It reads the portfolio of the user who authorizes the session, can create leads, and can quote auto insurance with the companies enabled for the brokerage.
 
 This repository only holds the plugin manifest. The plugin is a hosted remote MCP server:
 
@@ -35,10 +35,17 @@ Searches return at most 20 rows, and only data from your brokerage within your s
 | `get_portfolio_summary` | Portfolio counts |
 | `search_leads`, `get_lead` | Find and open leads |
 | `create_lead`, `update_lead` | Create a lead (idempotent) or update phone, notes or estimated value |
+| `list_quote_risks`, `prepare_native_quote`, `complete_quote_risk` | List a client's AUTO quotations, create the native quotation, or complete missing vehicle data |
+| `get_quote_requirements`, `get_quote_providers` | Quotation requirements and companies enabled for the brokerage |
+| `create_quote`, `quote_native_auto` | Request an AUTO quotation through the Omnio quotation engine, after confirmation |
+| `get_quote_status`, `get_quote_results`, `get_native_quote` | Progress by company and real offers with deductible, monthly and annual premium, currency and coverages |
+| `list_native_quote_reviews`, `acknowledge_native_quote` | List and close uncertain executions after review |
 
 ## What it does not do
 
-It does not quote policies, open claims, collect payments, show commissions, or switch brokerage. If a producer already escalated a lead to the internal executive, Omnio rejects changes to it.
+Quotation uses the same engine, connectors and stored offers as Omnio Brokers. It requires the `quotes:read` and `quotes:write` scopes, which are granted only to users whose role can read or create quotations. Offers produced by simulation modes are not presented as real offers. In ChatGPT, quotation tools can display a visual quotation view with a comparison table and a link to the quotation in Omnio Brokers.
+
+It does not issue policies, open claims, collect payments, show commissions, or switch brokerage. If a producer already escalated a lead to the internal executive, Omnio rejects changes to it.
 
 ## Support and legal
 
@@ -49,7 +56,7 @@ It does not quote policies, open claims, collect payments, show commissions, or 
 
 ## En español
 
-Omnio Brokers conecta tu asistente con la cartera de tu corredora de seguros en Omnio: clientes, pólizas, renovaciones, siniestros, cuotas vencidas y leads. Inicias sesión con tu propia cuenta de Omnio. Soporte: soporte@omnio-brokers.com.
+Omnio Brokers conecta tu asistente con la cartera de tu corredora de seguros en Omnio: clientes, pólizas, renovaciones, siniestros, cuotas vencidas, leads y cotización de seguros automotrices. Inicias sesión con tu propia cuenta de Omnio. Soporte: soporte@omnio-brokers.com.
 
 ## License
 
